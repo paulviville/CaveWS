@@ -1,0 +1,17 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "workspace-static",
+			"runtimeExecutable": "python",
+			"runtimeArgs": [ "-m", "http.server", "8123", "--bind", "127.0.0.1" ],
+			"port": 8123
+		},
+		{
+			"name": "stereo-test",
+			"runtimeExecutable": "python",
+			"runtimeArgs": [ "CaveTest/stereoTest/server.py", "8123" ],
+			"port": 8123
+		}
+	]
+}

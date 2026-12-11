@@ -1,0 +1,8 @@
+[submodule "CaveJS"]
+	path = CaveJS
+	url = https://github.com/paulviville/CaveJS.git
+	branch = refactor
+[submodule "CaveTest"]
+	path = CaveTest
+	url = https://github.com/paulviville/CaveTest.git
+	branch = refactor
