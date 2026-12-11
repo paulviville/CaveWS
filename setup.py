@@ -55,10 +55,11 @@ class Workspace:
         """Puts a freshly cloned (detached) repository on the work branch."""
         if self.git("branch", "--show-current", cwd=repo):
             return
-        if self.git("show-ref", "-q", "--verify", f"refs/heads/{BRANCH}", cwd=repo, check=False):
-            print(f"WARN  {repo.name}: detached, and branch {BRANCH} already exists; left as is")
+        exists = self.git("show-ref", "-q", "--verify", f"refs/heads/{BRANCH}", cwd=repo, check=False)
+        if exists and not self.git("merge-base", "--is-ancestor", BRANCH, "HEAD", cwd=repo, check=False):
+            print(f"WARN  {repo.name}: detached, and branch {BRANCH} has other commits; left as is")
             return
-        self.git("checkout", "-q", "-b", BRANCH, cwd=repo)
+        self.git("checkout", "-q", "-B", BRANCH, cwd=repo)
         if self.git("show-ref", "-q", "--verify", f"refs/remotes/origin/{BRANCH}", cwd=repo, check=False):
             self.git("branch", "-q", "-u", f"origin/{BRANCH}", cwd=repo)
 
